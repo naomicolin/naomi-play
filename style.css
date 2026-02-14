@@ -1,0 +1,336 @@
+:root{
+  --bg:#05050a;
+  --pink:#EE3AB4;
+  --brightgreen:#26BA41;
+  --white:#f7f7ff;
+}
+
+*{ box-sizing:border-box; }
+html,body{ margin:0; padding:0; height:100%; background:var(--bg); overflow:hidden; }
+
+@font-face {
+  font-family: "Akira";
+  src: url("assets/Akira.otf") format("opentype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+body{
+  font-family: "Akira", ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+  color: var(--white);
+}
+
+/* Full-bleed canvas */
+#p5-host{
+  position:fixed;
+  inset:0;
+  width:100vw;
+  height:100vh;
+  z-index:0;
+}
+
+/* UI layer above canvas */
+.ui{
+  position:relative;
+  z-index:2;
+  width:100%;
+  height:100vh;
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  padding:24px;
+  pointer-events:none; /* allow clicks to hit canvas */
+}
+
+.badge{
+  pointer-events:none;
+  font-weight:700;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color: rgba(247,247,255,.72);
+  font-size:12px;
+}
+
+.corner{
+  display:flex;
+  gap:14px;
+  align-items:center;
+}
+
+.pill{
+  border:1px solid rgba(255,43,214,.35);
+  color: rgba(255,43,214,.95);
+  padding:10px 12px;
+  border-radius:999px;
+  font-size:12px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  background: rgba(255,43,214,.06);
+}
+
+/* Projects page layout */
+.page{
+  position:relative;
+  z-index:2;
+  min-height:100vh;
+  padding:28px;
+  overflow:auto;
+}
+
+.header{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:18px;
+  margin-bottom:18px;
+}
+
+.h1{
+  font-weight:900;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  color:var(--pink);
+  font-size: clamp(28px, 4.2vw, 90px);
+  margin:0;
+}
+
+.sub{
+  margin:0;
+  color: rgba(247,247,255,.72);
+  max-width:720px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap:16px;
+  padding-bottom:40px;
+}
+
+.card{
+  grid-column: span 12;
+  border-radius:18px;
+  border:1px solid rgba(255,43,214,.28);
+  background: rgba(255,43,214,.05);
+  overflow:hidden;
+  cursor:pointer;
+  transition: transform .15s ease, border-color .15s ease, background .15s ease;
+}
+
+@media (min-width: 820px){
+  .card{ grid-column: span 6; }
+}
+@media (min-width: 1100px){
+  .card{ grid-column: span 4; }
+}
+
+.card:hover{
+  transform: translateY(-2px);
+  border-color: rgba(125,249,255,.35);
+  background: rgba(125,249,255,.06);
+}
+
+.cardTop{
+  padding:16px 16px 10px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+
+.cardTitle{
+  margin:0;
+  font-weight:900;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  color:var(--pink);
+  font-size:16px;
+}
+
+.tag{
+  font-size:11px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color: rgba(247,247,255,.70);
+  border:1px solid rgba(247,247,255,.14);
+  border-radius:999px;
+  padding:6px 10px;
+}
+
+.cardBody{
+  padding:0 16px 16px;
+  color: rgba(247,247,255,.78);
+  font-size:14px;
+  line-height:1.35;
+}
+
+.footerNav{
+  display:flex;
+  gap:12px;
+  align-items:center;
+}
+
+a.link{
+  color: rgba(125,249,255,.92);
+  text-decoration:none;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  font-weight:800;
+  font-size:12px;
+}
+a.link:hover{ text-decoration:underline; }
+
+/* ===== Big button-style project cards ===== */
+
+.grid{
+  grid-template-columns: repeat(12, 1fr);
+}
+
+.pbtn{
+  grid-column: span 12;
+  border-radius: 18px;
+  border: 1px solid rgba(255,43,214,.28);
+  background: rgba(255,43,214,.05);
+  padding: 18px 18px 14px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: transform .15s ease, border-color .15s ease, background .15s ease;
+}
+
+@media (min-width: 900px){
+  .pbtn{ grid-column: span 6; }
+}
+@media (min-width: 1200px){
+  .pbtn{ grid-column: span 4; }
+}
+
+.pbtn:hover{
+  transform: translateY(-2px);
+  border-color: rgba(125,249,255,.40);
+  background: rgba(125,249,255,.06);
+}
+
+.pbtnRow{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:14px;
+}
+
+.pbtnTitle{
+  font-weight: 950;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--pink);
+  font-size: clamp(20px, 2.2vw, 34px);
+  line-height: 1.05;
+  position: relative;
+  text-shadow: 0 0 10px rgba(255,43,214,.25);
+}
+
+/* Glitch overlay (appears on hover) */
+.pbtnTitle::before,
+.pbtnTitle::after{
+  content: attr(data-text);
+  position:absolute;
+  left:0; top:0;
+  opacity:0;
+  pointer-events:none;
+}
+
+.pbtn:hover .pbtnTitle::before{
+  opacity:.9;
+  transform: translate(2px,-1px);
+  color: rgba(125,249,255,.95);
+  clip-path: inset(0 0 55% 0);
+}
+.pbtn:hover .pbtnTitle::after{
+  opacity:.85;
+  transform: translate(-2px,1px);
+  color: rgba(255,43,214,.95);
+  clip-path: inset(45% 0 0 0);
+}
+
+/* subtle jitter on hover */
+.pbtn:hover .pbtnTitle{
+  animation: titleJitter .18s steps(2) infinite;
+}
+@keyframes titleJitter{
+  0%{ transform: translate(0,0); }
+  50%{ transform: translate(1px,0); }
+  100%{ transform: translate(0,0); }
+}
+
+.pbtnTag{
+  font-size: 11px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: rgba(247,247,255,.72);
+  border: 1px solid rgba(247,247,255,.16);
+  border-radius: 999px;
+  padding: 7px 10px;
+  white-space: nowrap;
+}
+
+.pbtnDesc{
+  margin-top: 10px;
+  color: rgba(247,247,255,.76);
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+/* Underline snap */
+.pbtnUnderline{
+  height: 2px;
+  width: 0%;
+  margin-top: 14px;
+  background: linear-gradient(90deg, rgba(255,43,214,1), rgba(125,249,255,1));
+  opacity: .9;
+  transition: width .16s ease;
+  border-radius: 2px;
+}
+.pbtn:hover .pbtnUnderline{
+  width: 100%;
+}
+
+/* ===== GAMES TITLE PAGE ===== */
+body.games-page{
+  background: var(--brightgreen);
+}
+
+.games-title{
+  position: fixed;
+  left: 50%;
+  top: 70px;
+  transform: translateX(-50%);
+
+  font-family: "Akira", ui-sans-serif, system-ui;
+  font-size: clamp(44px, 6vw, 100px);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--pink);
+  text-align: center;
+  line-height: 1;
+
+  cursor: pointer;
+  user-select: none;
+
+  white-space: nowrap; /* forces 1 line */
+  text-shadow: none;
+
+  animation: gamesPulse 1.4s ease-in-out infinite;
+}
+
+
+@keyframes gamesPulse{
+  0%,100%{ transform: translate(-50%, -50%) scale(1); }
+  50%{ transform: translate(-50%, -50%) scale(1.03); }
+}
+
+body.following .games-title{
+  text-shadow:
+    0 0 14px rgba(255, 43, 214, 0.9),
+    0 0 60px rgba(255, 43, 214, 0.55);
+}
